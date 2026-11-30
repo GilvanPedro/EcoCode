@@ -1,4 +1,4 @@
-import {acao, api, elemento, link, situacoes} from "./api.js";
+import {acao, api, avisoDepois, elemento, link, situacoes} from "./api.js";
 
 
 const lista = document.getElementById("lista-pedidos");
@@ -64,6 +64,7 @@ voltar.addEventListener("click", () => {
 
 acao(confirmar, "click", async () => {
     await api("pedidos/" + pedidoParaCancelar.dataset.pedido + "/cancelar", "POST");
+    avisoDepois("Solicitação cancelada.");
     location.reload();
 });
 

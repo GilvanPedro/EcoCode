@@ -723,3 +723,17 @@ td:first-child {
         width: 100%;
     }
 }
+/* fila de coletas: botões do pedido em rota no tamanho do texto, nome com espaço */
+.bloco-linha .linha-titulo {
+    flex: 1;
+}
+
+.bloco-linha .btn {
+    width: auto;
+    white-space: nowrap;
+}
+
+/* alterar cargo: no celular o campo de CPF encolhe em vez de empurrar o botão pra fora */
+.busca-linha input {
+    min-width: 0;
+}

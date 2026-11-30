@@ -1,4 +1,4 @@
-import {acao, api, campo, elemento, situacoes} from "./api.js";
+import {acao, api, avisoDepois, campo, confirmar, elemento, situacoes} from "./api.js";
 
 export async function iniciar() {
     const id = new URLSearchParams(location.search).get("id");
@@ -16,8 +16,9 @@ export async function iniciar() {
     if (residuo) campo("materiais").append(elemento("li", [residuo.codigo, residuo.categoriaResiduo, residuo.descricao, residuo.quantidade + " un."].join(" · ")));
     campo("botao-cancelar").hidden = pedido.status !== "PENDENTE";
     acao(campo("botao-cancelar"), "click", async () => {
-        if (!confirm("Cancelar esta solicitação?")) return;
+        if (!await confirmar("Esta solicitação será cancelada e o resíduo volta a ficar disponível.", "Cancelar solicitação")) return;
         await api("pedidos/" + id + "/cancelar", "POST");
+        avisoDepois("Solicitação cancelada.");
         location.reload();
     });
 }

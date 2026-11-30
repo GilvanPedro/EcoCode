@@ -1,4 +1,4 @@
-import {acao, api, botao, campo, elemento} from "./api.js";
+import {acao, api, avisoDepois, botao, campo, confirmar, elemento} from "./api.js";
 
 export async function iniciar(perfil) {
     const pedidos = await api("fila");
@@ -15,14 +15,20 @@ export async function iniciar(perfil) {
         const item = mostrar(p, campo("rotas"));
         item.append(botao("Concluir coleta", async () => {
             await api("pedidos/" + p.id + "/concluir", "POST");
+            avisoDepois("Coleta concluída.");
             location.reload();
         }));
         if (perfil.cargo === "GERENTE") item.append(botao("Cancelar", async () => {
-            if (!confirm("Cancelar esta coleta?")) return;
+            if (!await confirmar("Esta coleta será cancelada.", "Cancelar coleta")) return;
             await api("pedidos/" + p.id + "/cancelar", "POST");
+            avisoDepois("Coleta cancelada.");
             location.reload();
         }));
     }
     campo("proxima").disabled = !pendentes.length;
-    acao(campo("proxima"), "click", async () => { await api("pedidos/proximo", "POST"); location.reload(); });
+    acao(campo("proxima"), "click", async () => {
+        await api("pedidos/proximo", "POST");
+        avisoDepois("Rota iniciada. O pedido saiu da fila.");
+        location.reload();
+    });
 }

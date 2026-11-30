@@ -17,6 +17,6 @@ export function iniciar() {
     acao(campo("form-cargo"), "submit", async () => {
         const u = await api("cargo", "PUT", {cpf: pessoa.cpf, cargo: campo("form-cargo").elements.cargo.value});
         campo("cargo-atual").textContent = u.cargo;
-        aviso(u.nome + " agora tem o cargo " + u.cargo + ".");
+        aviso(u.nome + " agora tem o cargo " + u.cargo + ".", "sucesso");
     });
 }

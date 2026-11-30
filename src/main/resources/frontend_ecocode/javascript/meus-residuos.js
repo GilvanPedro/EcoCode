@@ -1,4 +1,4 @@
-import {acao, api, elemento, linha, situacoes} from "./api.js";
+import {acao, api, aviso, elemento, linha, situacoes} from "./api.js";
 
 
 const corpo = document.getElementById("corpo-tabela");
@@ -86,13 +86,15 @@ cancelar.addEventListener("click", () => {
 });
 
 acao(confirmar, "click", async () => {
-    await api("residuos/" + linhaParaExcluir.dataset.codigo, "DELETE");
+    const codigo = linhaParaExcluir.dataset.codigo;
+    await api("residuos/" + codigo, "DELETE");
     if (linhaParaExcluir) linhaParaExcluir.remove();
     linhaParaExcluir = null;
     dialogo.close();
 
     atualizarResumo();
     aplicarFiltro();
+    aviso("Resíduo " + codigo + " excluído.", "sucesso");
 });
 
 export async function iniciar() {

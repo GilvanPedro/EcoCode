@@ -1,4 +1,4 @@
-import {acao, api, botao, campo, linha, preencherBairros, valor} from "./api.js";
+import {acao, api, avisoDepois, botao, campo, linha, preencherBairros, valor} from "./api.js";
 
 export async function iniciar() {
     await preencherBairros(campo("bairro"));
@@ -16,6 +16,7 @@ export async function iniciar() {
     acao(campo("form-ponto"), "submit", async () => {
         await api(editando ? "pontos/" + editando : "pontos", editando ? "PUT" : "POST",
             {nome: valor("nome"), endereco: valor("endereco"), bairro: valor("bairro")});
+        avisoDepois(editando ? "Ponto de coleta atualizado." : "Ponto de coleta cadastrado.");
         location.reload();
     });
 }

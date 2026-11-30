@@ -27,16 +27,102 @@ export async function api(caminho, metodo = "GET", dados) {
     return resultado;
 }
 
-export function aviso(mensagem) {
-    let alerta = campo("mensagem-api");
-    if (!alerta) {
-        alerta = elemento("p", "", "cartao");
-        alerta.id = "mensagem-api";
-        alerta.setAttribute("role", "alert");
-        document.querySelector("main").prepend(alerta);
+// Igual ao api("perfil"), mas não manda pro login se a pessoa não entrou.
+// Usado na página Sobre, que qualquer um pode abrir.
+export async function perfilSeLogado() {
+    const resposta = await fetch("/api/perfil", {cache: "no-store", headers: {"X-EcoCode": "web"}});
+    return resposta.ok ? resposta.json() : null;
+}
+
+// ---------- Alertas ----------
+// aviso("texto")              -> alerta vermelho (erro), é o padrão
+// aviso("texto", "sucesso")   -> alerta verde
+// aviso("texto", "info")      -> alerta neutro
+// O alerta aparece no canto da tela e some sozinho depois de alguns segundos.
+const titulos = {erro: "Algo deu errado", sucesso: "Pronto!", info: "Aviso"};
+
+export function aviso(mensagem, tipo = "erro") {
+    // se tiver uma janela aberta (ex.: confirmação de exclusão), fecha pra pessoa ver o aviso
+    if (tipo === "erro") document.querySelectorAll("dialog[open]").forEach(d => d.close());
+
+    let pilha = campo("alertas");
+    if (!pilha) {
+        pilha = elemento("div", null, "toasts");
+        pilha.id = "alertas";
+        pilha.setAttribute("aria-live", "polite");
+        document.body.append(pilha);
     }
-    alerta.textContent = mensagem;
-    alerta.scrollIntoView({block: "nearest"});
+
+    const alerta = elemento("div", null, "toast toast-" + tipo);
+    alerta.setAttribute("role", tipo === "erro" ? "alert" : "status");
+
+    const texto = elemento("div", null, "toast-texto");
+    texto.append(elemento("strong", titulos[tipo] || titulos.info), elemento("p", mensagem));
+
+    const fechar = elemento("button", "×", "toast-fechar");
+    fechar.type = "button";
+    fechar.setAttribute("aria-label", "Fechar aviso");
+
+    alerta.append(texto, fechar);
+    pilha.append(alerta);
+
+    const sumir = () => {
+        alerta.classList.add("saindo");
+        setTimeout(() => alerta.remove(), 250);
+    };
+    fechar.addEventListener("click", sumir);
+    setTimeout(sumir, tipo === "erro" ? 7000 : 4500);
+}
+
+// Para quando a tela recarrega ou troca de página logo depois da ação:
+// guarda o aviso e ele aparece assim que a próxima tela abrir.
+export function avisoDepois(mensagem, tipo = "sucesso") {
+    try {
+        sessionStorage.setItem("aviso_pendente", JSON.stringify({mensagem, tipo}));
+    } catch (e) {
+        // sem armazenamento, o aviso só não aparece
+    }
+}
+
+export function mostrarAvisoPendente() {
+    try {
+        const guardado = sessionStorage.getItem("aviso_pendente");
+        if (!guardado) return;
+        sessionStorage.removeItem("aviso_pendente");
+        const {mensagem, tipo} = JSON.parse(guardado);
+        aviso(mensagem, tipo);
+    } catch (e) {
+        // ignora aviso guardado com defeito
+    }
+}
+
+// Janela de confirmação no lugar do confirm() do navegador.
+// Uso: if (!await confirmar("Cancelar esta coleta?")) return;
+export function confirmar(mensagem, textoSim = "Confirmar", textoNao = "Voltar") {
+    return new Promise(resolver => {
+        const janela = elemento("dialog", null, "confirmacao");
+        const titulo = elemento("h2", "Tem certeza?");
+        const texto = elemento("p", mensagem);
+        const acoes = elemento("div", null, "confirmacao-acoes");
+        const nao = elemento("button", textoNao, "btn btn-secundario");
+        const sim = elemento("button", textoSim, "btn btn-perigo");
+        nao.type = sim.type = "button";
+        acoes.append(nao, sim);
+        janela.append(titulo, texto, acoes);
+        document.body.append(janela);
+
+        const responder = resposta => {
+            janela.close();
+            janela.remove();
+            resolver(resposta);
+        };
+        nao.addEventListener("click", () => responder(false));
+        sim.addEventListener("click", () => responder(true));
+        janela.addEventListener("cancel", e => { e.preventDefault(); responder(false); }); // tecla Esc
+
+        janela.showModal();
+        nao.focus();
+    });
 }
 
 export function acao(el, evento, executar) {

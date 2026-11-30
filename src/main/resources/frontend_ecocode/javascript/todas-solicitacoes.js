@@ -1,4 +1,4 @@
-import {api, botao, campo, linha, situacoes} from "./api.js";
+import {api, avisoDepois, botao, campo, confirmar, linha, situacoes} from "./api.js";
 
 export async function iniciar(perfil) {
     let filtro = "todas";
@@ -17,8 +17,9 @@ export async function iniciar(perfil) {
     campo("busca").addEventListener("input", filtrar);
     for (const p of await api("pedidos?equipe=true")) {
         const cancelar = botao("Cancelar", async () => {
-            if (!confirm("Cancelar esta solicitação?")) return;
+            if (!await confirmar("Esta solicitação será cancelada.", "Cancelar solicitação")) return;
             await api("pedidos/" + p.id + "/cancelar", "POST");
+            avisoDepois("Solicitação cancelada.");
             location.reload();
         });
         const tr = linha(corpo, [p.id, p.solicitante, p.material, new Date(p.dataSolicitacao).toLocaleString("pt-BR"), situacoes[p.status],

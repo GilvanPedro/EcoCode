@@ -152,3 +152,185 @@ body {
 .alerta-erro.visivel {
     display: block;
 }
+/* ===== Logo do Echoes (menu lateral, login e cadastro) ===== */
+.lateral .marca {
+    justify-content: center;
+}
+
+.logo-menu {
+    display: block;
+    width: 118px;
+    height: auto;
+}
+
+.logo-login {
+    display: block;
+    width: 160px;
+    height: auto;
+}
+
+.logo-cadastro {
+    display: block;
+    width: 130px;
+    height: auto;
+    margin: 0 auto;
+}
+
+/* ===== Conteúdo centralizado em todas as telas com menu lateral ===== */
+/* O #app deixa a regra mais forte que o ".conteudo { max-width: none }" das outras folhas. */
+#app .conteudo {
+    max-width: 1080px;
+    margin-inline: auto;
+}
+
+/* ===== Alertas (canto da tela) ===== */
+.toasts {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: min(360px, calc(100% - 32px));
+}
+
+.toast {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 14px 14px 16px;
+    color: var(--texto);
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-left: 5px solid var(--texto-suave);
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
+    animation: toast-entra 0.25s ease-out;
+}
+
+.toast.saindo {
+    opacity: 0;
+    transform: translateX(16px);
+    transition: opacity 0.25s, transform 0.25s;
+}
+
+.toast.toast-erro {
+    border-left-color: var(--erro);
+}
+
+.toast.toast-sucesso {
+    border-left-color: var(--verde);
+}
+
+.toast.toast-info {
+    border-left-color: #33508a;
+}
+
+.toast-texto {
+    flex: 1;
+}
+
+.toast-texto strong {
+    display: block;
+    margin-bottom: 2px;
+    font-size: 0.8rem;
+}
+
+.toast.toast-erro strong { color: var(--erro); }
+.toast.toast-sucesso strong { color: var(--verde); }
+
+.toast-texto p {
+    font-size: 0.76rem;
+    line-height: 1.45;
+    color: var(--texto);
+}
+
+.toast-fechar {
+    padding: 0 4px;
+    font-size: 1.2rem;
+    line-height: 1;
+    color: var(--texto-suave);
+    cursor: pointer;
+    background: none;
+    border: 0;
+}
+
+.toast-fechar:hover {
+    color: var(--texto);
+}
+
+@keyframes toast-entra {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: none; }
+}
+
+/* ===== Janela de confirmação ===== */
+.confirmacao {
+    width: min(400px, calc(100% - 32px));
+    padding: 24px;
+    margin: auto;
+    color: var(--texto);
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+
+.confirmacao::backdrop {
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.confirmacao h2 {
+    margin-bottom: 8px;
+    font-size: 1.05rem;
+}
+
+.confirmacao p {
+    font-size: 0.84rem;
+    line-height: 1.55;
+    color: var(--texto-suave);
+}
+
+.confirmacao-acoes {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.confirmacao-acoes .btn {
+    width: auto;
+}
+
+.btn-perigo {
+    color: #fff;
+    background: var(--erro);
+    border: 1px solid var(--erro);
+}
+
+.btn-perigo:hover {
+    filter: brightness(0.92);
+}
+
+/* celular: nada passa da largura da tela (tabela larga rola dentro do próprio quadro) */
+@media (max-width: 700px) {
+    body #app {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .lateral .menu-gerente {
+        display: contents;
+    }
+}
+
+/* celular: alerta ocupa a largura toda, embaixo */
+@media (max-width: 600px) {
+    .toasts {
+        top: auto;
+        right: 16px;
+        bottom: 16px;
+        left: 16px;
+        width: auto;
+    }
+}

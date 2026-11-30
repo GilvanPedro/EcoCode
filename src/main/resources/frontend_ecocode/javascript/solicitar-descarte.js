@@ -1,4 +1,4 @@
-import {acao, api, campo, elemento} from "./api.js";
+import {acao, api, avisoDepois, campo, elemento} from "./api.js";
 
 export async function iniciar() {
     const [residuos, ponto] = await Promise.all([api("residuos"), api("pontos/proximo")]);
@@ -24,6 +24,8 @@ export async function iniciar() {
             await api("pedidos", "POST", {residuoId: input.value});
             input.closest("label").replaceWith(elemento("p", "Solicitação registrada."));
         }
+        avisoDepois(selecionados.length === 1 ? "Solicitação enviada. Ela entrou na fila de coletas."
+            : selecionados.length + " solicitações enviadas. Elas entraram na fila de coletas.");
         location.assign("solicitacoes.html");
     });
 }

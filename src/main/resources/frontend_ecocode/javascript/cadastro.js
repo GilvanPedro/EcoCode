@@ -1,4 +1,4 @@
-import {acao, api, campo, preencherBairros, valor} from "./api.js";
+import {acao, api, avisoDepois, campo, preencherBairros, valor} from "./api.js";
 
 export async function iniciar() {
     await preencherBairros(campo("bairro"));
@@ -7,6 +7,7 @@ export async function iniciar() {
         const nascimento = valor("nascimento").split("-").reverse().join("/");
         await api("contas", "POST", {nome: valor("nome"), cpf: valor("cpf"), email: valor("email"),
             bairro: valor("bairro"), senha: valor("senha"), nascimento});
+        avisoDepois("Conta criada. Agora é só entrar com seu e-mail e senha.");
         location.assign("login.html");
     });
 }

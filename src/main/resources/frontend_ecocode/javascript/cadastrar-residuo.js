@@ -5,6 +5,6 @@ export function iniciar() {
     acao(form, "submit", async () => {
         const r = await api("residuos", "POST", {tipo: valor("categoria"), quantidade: Number(valor("quantidade")), descricao: valor("descricao")});
         form.reset();
-        aviso("Resíduo cadastrado. Código " + r.codigo);
+        aviso("Resíduo cadastrado. Código " + r.codigo + ".", "sucesso");
     });
 }
