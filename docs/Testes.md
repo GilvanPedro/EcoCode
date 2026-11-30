@@ -1,11 +1,11 @@
-# Testes do Sistema EcoCode
+# Testes do Sistema Echoes
 
 > Registro dos testes do back-end: o que foi testado, o critério de aceitação de cada teste,
 > o resultado obtido e os bugs encontrados no caminho.
 
 | | |
 |---|---|
-| **Projeto** | EcoCode, Projeto Integrador |
+| **Projeto** | Echoes, Projeto Integrador |
 | **Equipe** | Gilvan Pedro, Sidney Emanuel, Guilherme Scarcela, João Paulo e Dários Suess |
 | **Última atualização** | 28/11/2026 |
 | **Classes de teste** | `backend_ecocode.Testes.Teste` (geral, em banco vazio) e `TesteUsuarios`, `TesteResiduos`, `TesteSolicitacoes`, `TestePontosColeta` (no banco), todas em `src/main/java/backend_ecocode/Testes/` |

@@ -1,10 +1,10 @@
 # Grafo dos bairros de Goiânia
 
-> Como o EcoCode representa a cidade para encontrar o ponto de coleta mais próximo.
+> Como o Echoes representa a cidade para encontrar o ponto de coleta mais próximo.
 
 | | |
 | --- | --- |
-| **Projeto** | EcoCode, Projeto Integrador |
+| **Projeto** | Echoes, Projeto Integrador |
 | **Equipe** | Gilvan Pedro, Sidney Emanuel, Guilherme Scarcela, João Paulo e Dários Suess |
 | **Última atualização** | 25/11/2026 |
 | **Decisões relacionadas** | [ADR-048](ADRs/ADR-048.md), [ADR-056](ADRs/ADR-056.md), [ADR-067](ADRs/ADR-067.md), [ADR-068](ADRs/ADR-068.md), [ADR-069](ADRs/ADR-069.md), [ADR-070](ADRs/ADR-070.md), [ADR-072](ADRs/ADR-072.md) |
@@ -66,7 +66,7 @@ qualquer outro.
 
 ## Os ecopontos
 
-Os pontos de coleta do EcoCode são os 5 ecopontos da Comurg que recebem eletroeletrônicos.
+Os pontos de coleta do Echoes são os 5 ecopontos da Comurg que recebem eletroeletrônicos.
 Cada um fica num vértice do grafo.
 
 | Ecoponto | Endereço | Vértice do grafo |

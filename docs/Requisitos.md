@@ -1,12 +1,12 @@
-# Requisitos do Sistema EcoCode
+# Requisitos do Sistema Echoes
 
 > Sistema de gestão de descarte e reciclagem de resíduos eletrônicos em Goiânia.
 
 | | |
 |---|---|
-| **Projeto** | EcoCode, Projeto Integrador |
+| **Projeto** | Echoes, Projeto Integrador |
 | **Equipe** | Gilvan Pedro, Sidney Emanuel, Guilherme Scarcela, João Paulo e Dários Suess |
-| **Última atualização** | 27/11/2026 |
+| **Última atualização** | 30/11/2026 |
 
 ## Sumário
 
@@ -95,7 +95,7 @@ A interface deve apresentar menus, botões e campos com nomes claros para facili
 
 As senhas devem ser armazenadas na forma de hash. O sistema deve verificar o perfil do usuário antes de permitir o acesso a funcionalidades restritas.
 
-> **Situação atual:** por escolha didática do grupo, a senha é guardada cifrada com a Cifra Afim sobre um alfabeto de 62 caracteres (ADR-084), e não com hash. A cifra tem volta e não atende totalmente a este requisito; num sistema real seria usado hash (por exemplo, BCrypt).
+> **Situação atual:** atendido. As senhas novas são guardadas com hash PBKDF2-HMAC-SHA256, com sal aleatório e 600.000 iterações (ADR-098). As senhas cadastradas antes disso, cifradas com a Cifra Afim de 62 caracteres (ADR-084), ainda são aceitas no login. No site, a sessão fica num cookie `HttpOnly` (ADR-096) e cada rota da API confere o cargo de quem está logado antes de executar (ADR-083, ADR-095).
 
 ### RNF03 · Persistência em banco de dados
 
@@ -108,6 +108,8 @@ O sistema deve usar estruturas de dados em memória para agilizar a localizaçã
 ### RNF05 · Personalização do tema (opcional)
 
 O sistema pode oferecer as opções de tema claro e escuro. Quando disponível, a configuração deve permitir que o usuário alterne entre os temas na própria interface.
+
+> **Situação atual:** atendido. O menu lateral tem os botões Claro e Escuro.
 
 ---
 

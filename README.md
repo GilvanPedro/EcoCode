@@ -1,13 +1,19 @@
-# EcoCode — Recicla+
+# Echoes
 
 > *Menos lixo e um mundo melhor.*
 
-Sistema de gestão de descarte e reciclagem de **resíduos eletrônicos em Goiânia**. A pessoa
+Sistema de gestão de descarte e reciclagem de **resíduos eletrônicos em Goiânia**, da empresa
+**ECHOES Ecopontos**. A pessoa
 cadastra o que quer descartar, descobre qual ponto de coleta fica mais perto e acompanha o
 pedido até a coleta. Do outro lado, a equipe atende os pedidos por uma fila, e o gerente
 cuida dos cargos de quem usa o sistema.
 
-O Spring Boot serve as telas HTML e a API. Os serviços Java consultam e gravam no MySQL via JDBC.
+O Spring Boot serve as telas HTML e a API REST. Os serviços Java consultam e gravam no MySQL via
+JDBC.
+
+> Até 30/11/2026 o projeto se chamava **EcoCode**. O nome mudou para Echoes nas telas e nos
+> documentos, e "ecocode" ficou só nos identificadores do código (pacote `backend_ecocode`, banco
+> `EcoCode`, `EcoCodeController`), como explica o [ADR-099](docs/ADRs/ADR-099.md).
 
 | | |
 | --- | --- |
@@ -43,7 +49,7 @@ O Spring Boot serve as telas HTML e a API. Os serviços Java consultam e gravam 
 
 ## Como o projeto começou
 
-O EcoCode nasceu em **06/10/2026**, na aula de outra professora, como resposta à Missão 02
+O Echoes nasceu com o nome EcoCode em **06/10/2026**, na aula de outra professora, como resposta à Missão 02
 (Auditoria Lógica dos Requisitos). A tarefa era montar um pequeno módulo para cadastrar
 resíduos eletrônicos e classificá-los usando aritmética modular. A primeira versão era um
 programa de terminal com tudo numa classe só e os dados numa lista em memória
@@ -56,25 +62,41 @@ próximo.
 
 ## Linha do tempo
 
-| Data | O que mudou | ADRs |
-| --- | --- | --- |
-| 06/10/2026 | Versão 1.0: terminal, uma classe, lista em memória, código que indica a categoria | [001](docs/ADRs/ADR-001.md) a [009](docs/ADRs/ADR-009.md) |
-| 22/10/2026 | Refatoração em camadas (tela, service, repository, domínio), validações, editar e excluir | [010](docs/ADRs/ADR-010.md) a [018](docs/ADRs/ADR-018.md) |
-| 23 a 26/10/2026 | Cifra de César, módulo de usuários, persistência em JSON, Cifra Afim e Euclides Estendido | [019](docs/ADRs/ADR-019.md) a [037](docs/ADRs/ADR-037.md) |
-| 27 e 28/10/2026 | Spring Boot no projeto, pacote `backend_ecocode`, login por e-mail, menu do gerente | [038](docs/ADRs/ADR-038.md) a [046](docs/ADRs/ADR-046.md) |
-| 05/11/2026 | Sessão salva em arquivo ("lembrar login") | [047](docs/ADRs/ADR-047.md) |
-| 23/11/2026 (seg) | Planejamento do Projeto Integrador (Dijkstra, AVL, solicitações, log, cargos, Java puro antes do front); grafo de bairros, correção de bugs, `Instanciador`, cadastro aberto, edição opcional, UUID | [048](docs/ADRs/ADR-048.md) a [061](docs/ADRs/ADR-061.md) |
-| 24/11/2026 (ter) | Fila encadeada, `Solicitacao` e o service de solicitações, fim do modo offline, troca de cifra proposta, enum `Bairro`, `Grafo<T>` | [062](docs/ADRs/ADR-062.md) a [068](docs/ADRs/ADR-068.md) |
-| 25/11/2026 (qua) | Arestas do grafo medidas no Google Maps, status do resíduo, ecopontos da Comurg (19 bairros e 40 arestas), pacotes do `Domain`, bairro obrigatório, classe `Dijkstra<T>` | [069](docs/ADRs/ADR-069.md) a [075](docs/ADRs/ADR-075.md) |
-| 26/11/2026 (qui) | Pontos de coleta só do gerente, ponto mais próximo, `ArvoreAVL` nos resíduos, `PilhaEncadeada`, log de auditoria, `LocalDateTime` no JSON | [076](docs/ADRs/ADR-076.md) a [081](docs/ADRs/ADR-081.md) |
-| 27/11/2026 (sex) | Dono do resíduo, usuário logado nos métodos com permissão, Cifra Afim de 62 caracteres na senha | [082](docs/ADRs/ADR-082.md) a [084](docs/ADRs/ADR-084.md) |
-| 28/11/2026 (sáb) | Banco MySQL com JDBC no lugar do JSON, as seis tabelas, código do resíduo calculado pelo banco, sessão de 30 dias com token, grafo fora do banco, pacotes `Estrutura` e `Testes` dentro do `backend_ecocode`, testes por módulo no banco | [085](docs/ADRs/ADR-085.md) a [094](docs/ADRs/ADR-094.md) |
+| Data                  | O que mudou | ADRs |
+|-----------------------| --- | --- |
+| 06/10/2026            | Versão 1.0: terminal, uma classe, lista em memória, código que indica a categoria | [001](docs/ADRs/ADR-001.md) a [009](docs/ADRs/ADR-009.md) |
+| 22/10/2026            | Refatoração em camadas (tela, service, repository, domínio), validações, editar e excluir | [010](docs/ADRs/ADR-010.md) a [018](docs/ADRs/ADR-018.md) |
+| 23 a 26/10/2026       | Cifra de César, módulo de usuários, persistência em JSON, Cifra Afim e Euclides Estendido | [019](docs/ADRs/ADR-019.md) a [037](docs/ADRs/ADR-037.md) |
+| 27 e 28/10/2026       | Spring Boot no projeto, pacote `backend_ecocode`, login por e-mail, menu do gerente | [038](docs/ADRs/ADR-038.md) a [046](docs/ADRs/ADR-046.md) |
+| 05/11/2026            | Sessão salva em arquivo ("lembrar login") | [047](docs/ADRs/ADR-047.md) |
+| 23/11/2026 (seg)      | Planejamento do Projeto Integrador (Dijkstra, AVL, solicitações, log, cargos, Java puro antes do front); grafo de bairros, correção de bugs, `Instanciador`, cadastro aberto, edição opcional, UUID | [048](docs/ADRs/ADR-048.md) a [061](docs/ADRs/ADR-061.md) |
+| 24/11/2026 (ter)      | Fila encadeada, `Solicitacao` e o service de solicitações, fim do modo offline, troca de cifra proposta, enum `Bairro`, `Grafo<T>` | [062](docs/ADRs/ADR-062.md) a [068](docs/ADRs/ADR-068.md) |
+| 25/11/2026 (qua)      | Arestas do grafo medidas no Google Maps, status do resíduo, ecopontos da Comurg (19 bairros e 40 arestas), pacotes do `Domain`, bairro obrigatório, classe `Dijkstra<T>` | [069](docs/ADRs/ADR-069.md) a [075](docs/ADRs/ADR-075.md) |
+| 26/11/2026 (qui)      | Pontos de coleta só do gerente, ponto mais próximo, `ArvoreAVL` nos resíduos, `PilhaEncadeada`, log de auditoria, `LocalDateTime` no JSON | [076](docs/ADRs/ADR-076.md) a [081](docs/ADRs/ADR-081.md) |
+| 27/11/2026 (sex)      | Dono do resíduo, usuário logado nos métodos com permissão, Cifra Afim de 62 caracteres na senha | [082](docs/ADRs/ADR-082.md) a [084](docs/ADRs/ADR-084.md) |
+| 28/11/2026 (sáb)      | Banco MySQL com JDBC no lugar do JSON, as seis tabelas, código do resíduo calculado pelo banco, sessão de 30 dias com token, grafo fora do banco, pacotes `Estrutura` e `Testes` dentro do `backend_ecocode`, testes por módulo no banco | [085](docs/ADRs/ADR-085.md) a [094](docs/ADRs/ADR-094.md) |
+| 29/11/2026 (dom)      | Front ligado ao back por uma API REST, sessão do site em cookie `HttpOnly`, transação em cada gravação, senha com hash PBKDF2 | [095](docs/ADRs/ADR-095.md) a [098](docs/ADRs/ADR-098.md) |
+| 30 a 32/11/2026 (qua) | Nome Echoes, logo e página Sobre com Missão, Visão e Valores, avisos dentro da página, diagramas UML em Mermaid | [099](docs/ADRs/ADR-099.md) a [102](docs/ADRs/ADR-102.md) |
 
 ## Situação atual
 
 O cadastro, o login, os resíduos, os pontos de coleta, os pedidos e as operações da equipe estão disponíveis na interface web. Cada resíduo selecionado gera uma solicitação independente. O ponto mais próximo é calculado pelo bairro da pessoa.
 
 ### Pronto
+
+**Interface web** ([ADR-095](docs/ADRs/ADR-095.md) a [ADR-097](docs/ADRs/ADR-097.md), [ADR-100](docs/ADRs/ADR-100.md), [ADR-101](docs/ADRs/ADR-101.md))
+
+- 16 páginas em HTML, CSS e JavaScript puros, servidas pelo Spring em `http://localhost:8080`
+- As páginas chamam a API REST do `EcoCodeController` (`/api/...`) com `fetch`; o `api.js`
+  concentra a chamada e as mensagens
+- Sessão do site num cookie `HttpOnly` com o token da tabela `sessoes`
+- Cada gravação roda numa transação do MySQL; se der erro, o banco desfaz e a memória é recarregada
+- Logo do Echoes no menu, no login, no cadastro e no favicon
+- Página **Sobre o Echoes** (abre com ou sem login) com quem somos, Missão, Visão, Valores e um
+  guia de descarte em seis passos
+- Avisos de sucesso e erro dentro da página e janela de confirmação própria, no lugar do
+  `alert` e do `confirm`
+- Tema claro e escuro (RNF05) e layout que funciona no celular
 
 **Usuários**
 
@@ -150,6 +172,10 @@ O cadastro, o login, os resíduos, os pontos de coleta, os pedidos e as operaç�
 
 ### Pendências conhecidas
 
+- Remover usuário, excluir ponto de coleta e cadastrar usuário já com cargo existem no service,
+  mas não têm rota na API nem tela no site (o cadastro com cargo funciona no terminal)
+- Senhas antigas em Cifra Afim ainda não são convertidas para PBKDF2 no login
+  ([ADR-098](docs/ADRs/ADR-098.md))
 - Usuário removido volta depois de reiniciar: o `PersistenciaBancoUsuario` ainda não apaga do
   banco quem saiu da lista ([ADR-088](docs/ADRs/ADR-088.md))
 - A `Configuracao` e o `.env.example` ainda tratam as chaves da Afim com `mod 26`, e não `mod 62`
@@ -319,10 +345,13 @@ conectado".
 ├── docs/
 │   ├── README.md                  guia da pasta de documentação
 │   ├── ADR.md                     índice geral das ADRs, por fase e com o status de cada uma
-│   ├── ADRs/                      decisões de arquitetura (ADR-001 a ADR-094)
+│   ├── ADRs/                      decisões de arquitetura (ADR-001 a ADR-102)
+│   ├── Diagramas/                 diagramas UML em Mermaid (.md), README explicando cada um e PNG em imagens/
 │   ├── Requisitos.md              requisitos funcionais, não funcionais e regras de negócio
-│   ├── Testes.md                  testes do fluxo principal e do banco, resultados e bugs
+│   ├── Testes.md                  testes do fluxo principal, do banco e da integração web
 │   ├── GrafoBairros.md            os 19 bairros, as 40 arestas e de onde vêm as distâncias
+│   ├── banco/EcoCode.sql          script das seis tabelas
+│   ├── PDF/                       PDF da documentação técnica (a fazer)
 │   └── Referencias/               enunciado do PI e materiais de apoio
 ├── src/main/java/backend_ecocode/
 │   ├── Main.java                  menu do terminal
@@ -330,7 +359,7 @@ conectado".
 │   ├── Estrutura/                 estruturas próprias (No, FilaEncadeada, PilhaEncadeada, Grafo,
 │   │                              Dijkstra, NoAVL, ArvoreAVL)
 │   ├── Testes/                    Teste (geral) e os testes do banco por módulo
-│   ├── ServidorApplication.java   ponto de entrada do Spring (para a etapa web)
+│   ├── ServidorApplication.java   ponto de entrada do Spring (site em localhost:8080)
 │   ├── TelaTerminal/              leitura do teclado e exibição
 │   ├── Service/                   regras de negócio (usuários, resíduos, solicitações, pontos, log)
 │   ├── Repository/                dados em memória (Map, AVL ou pilha) + gravação no banco
@@ -339,9 +368,10 @@ conectado".
 │   ├── Domain/Interfaces/         interfaces dos repositories e services
 │   ├── Persistency/               interface Persistencia<T>, Banco/ (JDBC e ConexaoBanco) e Files/ (JSON, plano B)
 │   ├── Exceptions/                AcessoNegadoException
-│   ├── Controller/                controllers do Spring (etapa web)
+│   ├── Controller/                EcoCodeController: a API REST em /api usada pelas páginas
 │   └── Util/                      cifras, geração de código, GrafoBairros, TokenLocal, configuração e validações
-├── src/main/resources/frontend_ecocode/   telas do front (html, css, javascript), servidas pelo Spring
+├── src/main/resources/frontend_ecocode/   telas do front (html, css, javascript, assets/logo), servidas pelo Spring
+├── tests/fluxo_web.py             teste automatizado da API (fluxo de descarte, privacidade, fila)
 ├── .env.example                   modelo da configuração
 └── pom.xml
 ```
@@ -351,13 +381,20 @@ conectado".
 O projeto é dividido em camadas:
 
 ```text
-TelaTerminal  →  Service  →  Repository  →  Persistência (MySQL com JDBC; JSON como plano B)
-                    ↘            ↘
-                     Domain (entidades, enums e interfaces)
-                     backend_ecocode.Estrutura (fila, pilha, grafo, Dijkstra e AVL)
+Navegador (HTML + JS)  →  EcoCodeController (/api)  ↘
+                                                     Service  →  Repository  →  Persistência (MySQL com JDBC; JSON como plano B)
+TelaTerminal (Main)  ─────────────────────────────↗     ↘            ↘
+                                                     Domain (entidades, enums e interfaces)
+                                                     backend_ecocode.Estrutura (fila, pilha, grafo, Dijkstra e AVL)
 ```
 
-- **TelaTerminal** só conversa com o usuário: lê o teclado e mostra resultados.
+Os diagramas completos estão em [`docs/Diagramas/`](docs/Diagramas/README.md), com o
+[diagrama de classes](docs/Diagramas/04-classes.md) e o
+[diagrama de implantação](docs/Diagramas/05-implantacao.md).
+
+- **EcoCodeController** é a porta de entrada do site: lê o cookie, descobre quem está logado,
+  abre a transação e chama o service. Não tem regra de negócio.
+- **TelaTerminal** é a outra porta de entrada, pelo terminal: lê o teclado e mostra resultados.
 - **Service** aplica as regras: gerar código, checar permissão de cargo, conferir CPF e e-mail
   repetidos, cifrar senha, organizar a fila de solicitações.
 - **Repository** guarda os dados em memória (um `Map`, a `ArvoreAVL` nos resíduos ou a
@@ -371,8 +408,9 @@ TelaTerminal  →  Service  →  Repository  →  Persistência (MySQL com JDBC;
 - A classe **`Instanciador`** cria uma única instância de cada repository e de cada service e
   entrega cada dependência pelo construtor. Assim todo o sistema usa os mesmos dados em
   memória ([ADR-058](docs/ADRs/ADR-058.md)). O controlador web compartilha esse conjunto de serviços entre as requisições.
-- Erros são sinalizados com exceções (`IllegalArgumentException`, `AcessoNegadoException`) e
-  tratados na tela.
+- Erros são sinalizados com exceções (`IllegalArgumentException`, `AcessoNegadoException`). No
+  terminal, a tela mostra a mensagem; no site, a API devolve 400 ou 403 com a mensagem e a página
+  mostra o aviso.
 
 ### Cargos
 
@@ -392,6 +430,9 @@ banco ([ADR-053](docs/ADRs/ADR-053.md)). Os métodos com permissão recebem o us
 
 ## Documentação
 
+- **Diagramas UML:** [`docs/Diagramas/`](docs/Diagramas/README.md), em Mermaid: casos de uso,
+  atividades e sequência da solicitação de descarte, classes, implantação (com o roteiro de
+  demonstração) e estados.
 - **Grafo dos bairros:** [`docs/GrafoBairros.md`](docs/GrafoBairros.md), com os 19 bairros,
   as 40 arestas medidas no Google Maps e uma tabela de
   distâncias esperadas para testar o Dijkstra.
@@ -406,4 +447,4 @@ banco ([ADR-053](docs/ADRs/ADR-053.md)). Os métodos com permissão recebem o us
 - **Guia da pasta:** [`docs/README.md`](docs/README.md) explica o que tem em cada arquivo de
   `docs/` e por onde começar a ler.
 - Para registrar uma nova decisão, use o [modelo de ADR](docs/ADRs/ADR-template.md). O próximo
-  número livre é o **ADR-095**.
+  número livre é o **ADR-103**.
