@@ -11,10 +11,10 @@ por que foi feito assim.
 
 | | |
 | --- | --- |
-| **Total** | 103 ADRs (ADR-001 a ADR-103) |
-| **Aceitas** | 83 |
+| **Total** | 106 ADRs (ADR-001 a ADR-106) |
+| **Aceitas** | 86 |
 | **Substituídas** | 20 |
-| **Próximo número livre** | ADR-104 |
+| **Próximo número livre** | ADR-107 |
 | **Modelo** | [`ADRs/ADR-template.md`](ADRs/ADR-template.md) |
 
 ## Sumário
@@ -254,6 +254,16 @@ Um script de banco só para o projeto inteiro.
 | --- | --- | --- |
 | [103](ADRs/ADR-103.md) | Usar o script completo de Banco de Dados II, que cria o banco Echoes | Aceita |
 
+### PI: quarta, 02/12/2026
+
+Cada cargo com o seu menu e as suas páginas, e um painel geral como Início da equipe.
+
+| ADR | Decisão | Status |
+| --- | --- | --- |
+| [104](ADRs/ADR-104.md) | Montar o menu de cada cargo a partir de uma tabela única no web.js | Aceita |
+| [105](ADRs/ADR-105.md) | Mandar de volta ao próprio Início quem abrir pela URL uma página de outro cargo | Aceita |
+| [106](ADRs/ADR-106.md) | Dar à equipe um painel geral do sistema como Início, com a rota GET /api/painel | Aceita |
+
 ## ADRs por tema
 
 O mesmo conjunto, agrupado pelo assunto. Ajuda a montar o relatório e a apresentação: cada tema conta a história de uma parte do sistema, do começo até hoje.
@@ -307,6 +317,8 @@ O mesmo conjunto, agrupado pelo assunto. Ajuda a montar o relatório e a apresen
 - [060](ADRs/ADR-060.md): Editar o usuário com campos opcionais, mantendo o valor atual do que não for informado (Aceita)
 - [074](ADRs/ADR-074.md): Tornar o bairro obrigatório no cadastro do usuário (Aceita)
 - [083](ADRs/ADR-083.md): Passar o usuário logado, e não só o cargo, para os métodos que exigem permissão (Aceita)
+- [104](ADRs/ADR-104.md): Montar o menu de cada cargo a partir de uma tabela única no web.js (Aceita)
+- [105](ADRs/ADR-105.md): Mandar de volta ao próprio Início quem abrir pela URL uma página de outro cargo (Aceita)
 
 ### Resíduos e código
 
@@ -371,6 +383,8 @@ O mesmo conjunto, agrupado pelo assunto. Ajuda a montar o relatório e a apresen
 - [095](ADRs/ADR-095.md): Ligar o front ao back por uma API REST com JSON, sem Thymeleaf (Aceita)
 - [100](ADRs/ADR-100.md): Mostrar a marca e a Missão, Visão e Valores numa página Sobre aberta a todos (Aceita)
 - [101](ADRs/ADR-101.md): Mostrar avisos e confirmações dentro da página, no lugar do alert e do confirm (Aceita)
+- [104](ADRs/ADR-104.md): Montar o menu de cada cargo a partir de uma tabela única no web.js (Aceita)
+- [106](ADRs/ADR-106.md): Dar à equipe um painel geral do sistema como Início, com a rota GET /api/painel (Aceita)
 
 ## Decisões que mudaram
 
@@ -414,5 +428,8 @@ As caixas `[ ]` dos ADRs mais recentes que ainda estão abertas e pesam na entre
 - [ ] Converter a senha antiga (Afim) para PBKDF2 no próximo login ([098](ADRs/ADR-098.md)).
 - [x] Ligar o front ao back ([055](ADRs/ADR-055.md)): feito com a API REST do
   [095](ADRs/ADR-095.md), sem Thymeleaf.
+- [ ] Decidir se as rotas do usuário na API (`/api/residuos`, `/api/pedidos`) também devem
+  recusar funcionário e gerente; hoje só o front os afasta dessas telas ([105](ADRs/ADR-105.md)).
+- [ ] Testar a rota `/api/painel` no `tests/fluxo_web.py` ([106](ADRs/ADR-106.md)).
 - [ ] Criar as rotas de remover usuário, excluir ponto e cadastrar usuário com cargo, que hoje só
   existem no service ([095](ADRs/ADR-095.md)).

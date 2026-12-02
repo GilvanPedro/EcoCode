@@ -31,7 +31,7 @@ Teoria da Computação e Fundamentos da Administração.
 | [`Requisitos.md`](Requisitos.md) | Requisitos funcionais (RF01 a RF10), não funcionais (RNF01 a RNF05) e regras de negócio (RN01 a RN18) | Para saber o que o sistema tem que fazer e qual regra cada parte cumpre |
 | [`Diagramas/`](Diagramas/) | Diagramas UML em Mermaid: casos de uso, atividades, sequência, classes, implantação e estados, com um [README](Diagramas/README.md) explicando cada um e os PNG em `imagens/` | Para a parte de modelagem de Design de Software e para a apresentação |
 | [`ADR.md`](ADR.md) | Índice geral das decisões de arquitetura: linha do tempo, temas, decisões que mudaram e pendências | Para achar uma decisão ou montar a parte de arquitetura do relatório |
-| [`ADRs/`](ADRs/) | Os 103 ADRs, um arquivo por decisão, e o modelo [`ADR-template.md`](ADRs/ADR-template.md) | Para ler uma decisão inteira, com as alternativas e as consequências |
+| [`ADRs/`](ADRs/) | Os 106 ADRs, um arquivo por decisão, e o modelo [`ADR-template.md`](ADRs/ADR-template.md) | Para ler uma decisão inteira, com as alternativas e as consequências |
 | [`Testes.md`](Testes.md) | Testes do fluxo principal, do banco e da integração web, com critério de aceitação, resultado, bugs e pendências | Para o entregável de testes e para conferir o que já foi validado |
 | [`GrafoBairros.md`](GrafoBairros.md) | Os 19 bairros, as 40 arestas com a distância de carro do Google Maps e as distâncias esperadas do Dijkstra | Para explicar o ponto de coleta mais próximo |
 | [`banco/Echoes.sql`](banco/Echoes.sql) | Script completo do banco (o mesmo de Banco de Dados II): cria o banco `Echoes`, as seis tabelas, views, functions, procedures, triggers, o evento de limpeza das sessões e os usuários do MySQL | Para criar o banco antes de rodar |
@@ -88,7 +88,7 @@ funciona.
 | --- | --- |
 | Requisitos | Completo. Revisado em 30/11 (RNF02 e RNF05 atendidos) e conferido de novo em 02/12 |
 | Diagramas UML | Completo (30/11): casos de uso, atividades e sequência da solicitação, classes, implantação e estados |
-| ADRs | Atualizados até o ADR-103 (01/12). Próximo número livre: ADR-104 |
+| ADRs | Atualizados até o ADR-106 (02/12). Próximo número livre: ADR-107 |
 | Testes | Inclui a validação da integração web. Falta rodar a `Teste` inteira sobre o banco |
 | Grafo dos bairros | Completo (19 bairros, 40 arestas) |
 | Script do banco | Completo em `banco/Echoes.sql` (ADR-103). O curto `banco/EcoCode.sql` ficou só para o banco antigo |

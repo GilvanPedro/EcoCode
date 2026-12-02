@@ -79,6 +79,7 @@ próximo.
 | 29/11/2026 (dom) | Front ligado ao back por uma API REST, sessão do site em cookie `HttpOnly`, transação em cada gravação, senha com hash PBKDF2 | [095](docs/ADRs/ADR-095.md) a [098](docs/ADRs/ADR-098.md) |
 | 30/11/2026 (seg) | Nome Echoes, logo e página Sobre com Missão, Visão e Valores, avisos dentro da página, diagramas UML em Mermaid | [099](docs/ADRs/ADR-099.md) a [102](docs/ADRs/ADR-102.md) |
 | 01/12/2026 (ter) | Script completo de Banco de Dados II como script oficial, banco `Echoes` | [103](docs/ADRs/ADR-103.md) |
+| 02/12/2026 (qua) | Menu e páginas separados por cargo, bloqueio das páginas de outro cargo pela URL, painel geral como Início da equipe | [104](docs/ADRs/ADR-104.md) a [106](docs/ADRs/ADR-106.md) |
 
 ## Situação atual
 
@@ -86,9 +87,9 @@ O cadastro, o login, os resíduos, os pontos de coleta, os pedidos e as operaç�
 
 ### Pronto
 
-**Interface web** ([ADR-095](docs/ADRs/ADR-095.md) a [ADR-097](docs/ADRs/ADR-097.md), [ADR-100](docs/ADRs/ADR-100.md), [ADR-101](docs/ADRs/ADR-101.md))
+**Interface web** ([ADR-095](docs/ADRs/ADR-095.md) a [ADR-097](docs/ADRs/ADR-097.md), [ADR-100](docs/ADRs/ADR-100.md), [ADR-101](docs/ADRs/ADR-101.md), [ADR-104](docs/ADRs/ADR-104.md) a [ADR-106](docs/ADRs/ADR-106.md))
 
-- 16 páginas em HTML, CSS e JavaScript puros, servidas pelo Spring em `http://localhost:8080`
+- 17 páginas em HTML, CSS e JavaScript puros, servidas pelo Spring em `http://localhost:8080`
 - As páginas chamam a API REST do `EcoCodeController` (`/api/...`) com `fetch`; o `api.js`
   concentra a chamada e as mensagens
 - Sessão do site num cookie `HttpOnly` com o token da tabela `sessoes`
@@ -98,6 +99,12 @@ O cadastro, o login, os resíduos, os pontos de coleta, os pedidos e as operaç�
   guia de descarte em seis passos
 - Avisos de sucesso e erro dentro da página e janela de confirmação própria, no lugar do
   `alert` e do `confirm`
+- Menu lateral de acordo com o cargo, montado pelo `web.js`: o usuário vê as páginas de descarte,
+  o funcionário vê a fila de coletas e o gerente vê as seções Equipe e Gerente
+- Quem abre pela URL uma página que não é do seu cargo volta para o próprio Início
+- Painel geral como Início do funcionário e do gerente (`painel-geral.html`, rota `/api/painel`),
+  com as solicitações por status, os resíduos por categoria, os cadastros e as últimas ações do
+  log (essas, só para o gerente)
 - Tema claro e escuro (RNF05) e layout que funciona no celular
 
 **Usuários**
@@ -186,6 +193,8 @@ O cadastro, o login, os resíduos, os pontos de coleta, os pedidos e as operaç�
 - Editar resíduo existe no service e no terminal, mas não tem tela no site
 - A edição de usuário não grava `EDITOU_USUARIO` no log
 - O `TestePontosColeta` declara o pacote errado ([ADR-093](docs/ADRs/ADR-093.md))
+- As rotas do usuário na API (`/api/residuos`, `/api/pedidos`) ainda aceitam funcionário e
+  gerente; só o front os afasta dessas telas ([ADR-105](docs/ADRs/ADR-105.md))
 
 ### Planejado
 
@@ -357,7 +366,7 @@ conectado".
 │   ├── design.md                  documento principal de Design de Software (problema, arquitetura, LGPD)
 │   ├── HistoriasUsuario.md        personas e histórias de usuário HU01 a HU11
 │   ├── ADR.md                     índice geral das ADRs, por fase e com o status de cada uma
-│   ├── ADRs/                      decisões de arquitetura (ADR-001 a ADR-103)
+│   ├── ADRs/                      decisões de arquitetura (ADR-001 a ADR-106)
 │   ├── Diagramas/                 diagramas UML em Mermaid (.md), README explicando cada um e PNG em imagens/
 │   ├── Requisitos.md              requisitos funcionais, não funcionais e regras de negócio
 │   ├── Testes.md                  testes do fluxo principal, do banco e da integração web
@@ -466,4 +475,4 @@ banco ([ADR-053](docs/ADRs/ADR-053.md)). Os métodos com permissão recebem o us
 - **Guia da pasta:** [`docs/README.md`](docs/README.md) explica o que tem em cada arquivo de
   `docs/` e por onde começar a ler.
 - Para registrar uma nova decisão, use o [modelo de ADR](docs/ADRs/ADR-template.md). O próximo
-  número livre é o **ADR-104**.
+  número livre é o **ADR-107**.

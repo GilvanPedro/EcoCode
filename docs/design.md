@@ -202,7 +202,7 @@ Um exemplo, o pedido de descarte (detalhado no [diagrama de sequência](Diagrama
 
 ## 7. Principais decisões de design
 
-São 103 decisões registradas em ADRs ([índice](ADR.md)). As que mais definem o sistema:
+São 106 decisões registradas em ADRs ([índice](ADR.md)). As que mais definem o sistema:
 
 | Decisão | Por quê | ADR |
 | --- | --- | --- |
@@ -219,6 +219,7 @@ São 103 decisões registradas em ADRs ([índice](ADR.md)). As que mais definem 
 | Sessão em cookie `HttpOnly` | O JavaScript da página nunca enxerga o token | [096](ADRs/ADR-096.md) |
 | Transação em cada gravação, com recarga da memória se falhar | Nada fica pela metade, nem no banco nem na memória | [097](ADRs/ADR-097.md) |
 | Senha com PBKDF2 | Hash com sal não tem volta, nem para quem acessa o banco | [098](ADRs/ADR-098.md) |
+| Menu e Início de acordo com o cargo, com a página de outro cargo bloqueada pela URL | Cada pessoa só vê o que pode usar; a equipe entra num painel do sistema inteiro | [104](ADRs/ADR-104.md) a [106](ADRs/ADR-106.md) |
 
 ### Por que o Echoes pede o e-mail
 
