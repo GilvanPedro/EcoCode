@@ -7,7 +7,7 @@
 |---|---|
 | **Projeto** | Echoes, Projeto Integrador |
 | **Equipe** | Gilvan Pedro, Sidney Emanuel, Guilherme Scarcela, João Paulo e Dários Suess |
-| **Última atualização** | 28/11/2026 |
+| **Última atualização** | 02/12/2026 |
 | **Classes de teste** | `backend_ecocode.Testes.Teste` (geral, em banco vazio) e `TesteUsuarios`, `TesteResiduos`, `TesteSolicitacoes`, `TestePontosColeta` (no banco), todas em `src/main/java/backend_ecocode/Testes/` |
 | **Resultado histórico anterior à integração web** | No banco (28/11): as 4 classes passaram, e a fila volta na ordem certa depois de reiniciar (B05 corrigido). Na `Teste` (JSON, 27/11): 199 testes, 198 passaram |
 
@@ -72,7 +72,7 @@ Na classe `Teste`, quatro pessoas de teste são usadas do começo ao fim:
 
 ## Como rodar
 
-A partir da raiz do projeto, com o MySQL rodando, o banco `EcoCode` criado e o `.env`
+A partir da raiz do projeto, com o MySQL rodando, o banco `Echoes` criado com o `docs/banco/Echoes.sql` e o `.env`
 preenchido (`DB_URL`, `DB_USUARIO`, `DB_SENHA` e as chaves da Cifra Afim):
 
 ```bash
@@ -85,7 +85,8 @@ java -cp "target/classes:target/dependency/*" backend_ecocode.Testes.TesteResidu
 java -cp "target/classes:target/dependency/*" backend_ecocode.Testes.TesteSolicitacoes
 java -cp "target/classes:target/dependency/*" backend_ecocode.TestePontosColeta
 
-# teste geral: use um segundo banco vazio com o esquema de docs/banco/EcoCode.sql
+# teste geral: use um segundo banco vazio, com as tabelas de docs/banco/Echoes.sql
+# (troque o nome Echoes do script por outro, ex.: Echoes_teste)
 # ajuste DB_URL para esse banco antes de executar
 java -cp "target/classes:target/dependency/*" backend_ecocode.Testes.Teste
 ```

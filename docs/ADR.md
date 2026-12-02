@@ -11,10 +11,10 @@ por que foi feito assim.
 
 | | |
 | --- | --- |
-| **Total** | 102 ADRs (ADR-001 a ADR-102) |
-| **Aceitas** | 82 |
+| **Total** | 103 ADRs (ADR-001 a ADR-103) |
+| **Aceitas** | 83 |
 | **Substituídas** | 20 |
-| **Próximo número livre** | ADR-103 |
+| **Próximo número livre** | ADR-104 |
 | **Modelo** | [`ADRs/ADR-template.md`](ADRs/ADR-template.md) |
 
 ## Sumário
@@ -241,10 +241,18 @@ diagramas UML.
 
 | ADR | Decisão | Status |
 | --- | --- | --- |
-| [099](ADRs/ADR-099.md) | Chamar o produto de Echoes e manter o nome antigo só nos identificadores do código | Aceita |
+| [099](ADRs/ADR-099.md) | Chamar o produto de Echoes e manter o nome antigo só nos identificadores do código | Aceita, banco alterado pelo [103](ADRs/ADR-103.md) |
 | [100](ADRs/ADR-100.md) | Mostrar a marca e a Missão, Visão e Valores numa página Sobre aberta a todos | Aceita |
 | [101](ADRs/ADR-101.md) | Mostrar avisos e confirmações dentro da página, no lugar do alert e do confirm | Aceita |
 | [102](ADRs/ADR-102.md) | Fazer os diagramas UML em Mermaid, dentro de arquivos Markdown em docs/Diagramas | Aceita |
+
+### PI: terça, 01/12/2026
+
+Um script de banco só para o projeto inteiro.
+
+| ADR | Decisão | Status |
+| --- | --- | --- |
+| [103](ADRs/ADR-103.md) | Usar o script completo de Banco de Dados II, que cria o banco Echoes | Aceita |
 
 ## ADRs por tema
 
@@ -274,6 +282,7 @@ O mesmo conjunto, agrupado pelo assunto. Ajuda a montar o relatório e a apresen
 - [088](ADRs/ADR-088.md): Gravar com upsert, apagar os excluídos e só inserir no log (Aceita, transação no [097](ADRs/ADR-097.md))
 - [092](ADRs/ADR-092.md): Deixar os bairros e as arestas do grafo no código, sem tabelas no banco (Aceita)
 - [097](ADRs/ADR-097.md): Fazer cada gravação da API numa transação e recarregar a memória se ela falhar (Aceita)
+- [103](ADRs/ADR-103.md): Usar o script completo de Banco de Dados II, que cria o banco Echoes (Aceita)
 
 ### Senha e cifras
 
@@ -349,7 +358,7 @@ O mesmo conjunto, agrupado pelo assunto. Ajuda a montar o relatório e a apresen
 - [073](ADRs/ADR-073.md): Dividir o pacote Domain em Entities, Enums e Interfaces (Aceita, alterada por [093](ADRs/ADR-093.md))
 - [093](ADRs/ADR-093.md): Mover as estruturas de dados e os testes para dentro do pacote backend_ecocode (Aceita)
 - [094](ADRs/ADR-094.md): Testar cada módulo contra o banco com uma classe de teste por módulo (Aceita)
-- [099](ADRs/ADR-099.md): Chamar o produto de Echoes e manter o nome antigo só nos identificadores do código (Aceita)
+- [099](ADRs/ADR-099.md): Chamar o produto de Echoes e manter o nome antigo só nos identificadores do código (Aceita, banco alterado pelo [103](ADRs/ADR-103.md))
 - [102](ADRs/ADR-102.md): Fazer os diagramas UML em Mermaid, dentro de arquivos Markdown em docs/Diagramas (Aceita)
 
 ### Interface e Spring
@@ -379,7 +388,7 @@ Algumas decisões foram trocadas no caminho. A cadeia mostra como cada uma evolu
 | Ordem da listagem de resíduos | Cadastro ou código ([036](ADRs/ADR-036.md)) → sempre pelo código, na AVL ([078](ADRs/ADR-078.md)) |
 | Pacote das estruturas | `Estrutura` fora do raiz ([073](ADRs/ADR-073.md)) → `backend_ecocode.Estrutura` ([093](ADRs/ADR-093.md)) |
 | Front-end | HTML, CSS e JS puros ([041](ADRs/ADR-041.md)) → back em Java puro primeiro, depois Spring + Thymeleaf ([055](ADRs/ADR-055.md)) → páginas estáticas chamando uma API REST ([095](ADRs/ADR-095.md)) |
-| Nome | EcoCode, da Missão 02 ([001](ADRs/ADR-001.md)) → Echoes nas telas e nos documentos, com "ecocode" só nos identificadores ([099](ADRs/ADR-099.md)) |
+| Nome | EcoCode, da Missão 02 ([001](ADRs/ADR-001.md)) → Echoes nas telas e nos documentos, com "ecocode" só nos identificadores ([099](ADRs/ADR-099.md)) → banco `Echoes` com o script de Banco de Dados II ([103](ADRs/ADR-103.md)) |
 
 ## Pendências registradas nos ADRs
 
@@ -389,12 +398,13 @@ As caixas `[ ]` dos ADRs mais recentes que ainda estão abertas e pesam na entre
   depois de reiniciar ([085](ADRs/ADR-085.md), [088](ADRs/ADR-088.md)).
 - [ ] Decidir o que acontece ao remover um usuário que tem resíduos, pedidos ou log, por causa
   das chaves estrangeiras ([087](ADRs/ADR-087.md)).
-- [x] Guardar o script SQL do banco no repositório ([087](ADRs/ADR-087.md)): está em
+- [x] Guardar o script SQL do banco no repositório ([087](ADRs/ADR-087.md)): o completo está em
+  `docs/banco/Echoes.sql` ([103](ADRs/ADR-103.md)) e o curto, das seis tabelas, em
   `docs/banco/EcoCode.sql`.
 - [x] Colocar as gravações numa transação ([088](ADRs/ADR-088.md)): feito no
   [097](ADRs/ADR-097.md).
-- [ ] Trocar o `mod 26` por `mod 62` na `Configuracao` e no `.env.example`
-  ([084](ADRs/ADR-084.md), [086](ADRs/ADR-086.md)).
+- [ ] Trocar o `mod 26` por `mod 62` na `Configuracao` ([084](ADRs/ADR-084.md),
+  [086](ADRs/ADR-086.md)). O `.env.example` já explica as chaves com `mod 62`.
 - [ ] Corrigir o pacote do `TestePontosColeta` ([093](ADRs/ADR-093.md)).
 - [ ] Testar a expiração da sessão e rodar a `Teste` inteira no banco ([094](ADRs/ADR-094.md)).
 - [ ] Tirar `CODIGO_PATH` e `SESSAO_PATH` da `Constantes` ([089](ADRs/ADR-089.md),

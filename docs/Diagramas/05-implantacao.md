@@ -36,7 +36,7 @@ flowchart LR
     subgraph BD["Servidor de banco de dados"]
         direction TB
         MYSQL["MySQL 8<br/>porta 3306"]
-        SCHEMA[("Banco EcoCode<br/>usuarios, residuos, solicitacoes,<br/>ponto_coleta, logs_auditoria, sessoes")]
+        SCHEMA[("Banco Echoes<br/>usuarios, residuos, solicitacoes,<br/>ponto_coleta, logs_auditoria, sessoes")]
         MYSQL --- SCHEMA
     end
 
@@ -51,7 +51,7 @@ flowchart LR
 | --- | --- | --- |
 | Dispositivo do usuário | Navegador | Mostra as telas e chama a API com `fetch`. Não guarda dado nenhum, só o cookie da sessão |
 | Servidor de aplicação | Java 25, Spring Boot com Tomcat embutido, o projeto Echoes e o `.env` | Entrega as páginas, recebe as requisições, aplica as regras e mantém as estruturas em memória |
-| Servidor de banco | MySQL 8 com o banco `EcoCode` | Guarda tudo de forma permanente. Ao subir, o sistema carrega os dados daqui para a memória |
+| Servidor de banco | MySQL 8 com o banco `Echoes` | Guarda tudo de forma permanente. Ao subir, o sistema carrega os dados daqui para a memória |
 
 Detalhes que valem citar na apresentação:
 
@@ -75,16 +75,18 @@ Detalhes que valem citar na apresentação:
    Workbench):
 
    ```
-   mysql -u root -p -e 'CREATE DATABASE IF NOT EXISTS EcoCode CHARACTER SET utf8mb4'
-   mysql -u root -p EcoCode < docs/banco/EcoCode.sql
+   mysql -u root -p < docs/banco/Echoes.sql
    ```
 
-   O banco ainda se chama `EcoCode`: é um identificador técnico e não mudou com a marca
-   (ADR-099). O script cria as seis tabelas.
+   O script `Echoes.sql` é o mesmo do documento de Banco de Dados II: ele mesmo cria o banco
+   `Echoes`, as seis tabelas, as views, as functions, as procedures, os triggers, o evento de
+   limpeza das sessões e os usuários do MySQL (ADR-103). Quem já tem o banco antigo `EcoCode`,
+   criado com o script curto `docs/banco/EcoCode.sql`, pode continuar com ele: basta usar
+   `EcoCode` no `DB_URL`.
 2. **Configurar o acesso.** Copie o `.env.example` para `.env`, na raiz do projeto, e preencha:
 
    ```
-   DB_URL=jdbc:mysql://localhost:3306/EcoCode
+   DB_URL=jdbc:mysql://localhost:3306/Echoes
    DB_USUARIO=root
    DB_SENHA=sua_senha
    ```
@@ -98,6 +100,13 @@ Detalhes que valem citar na apresentação:
    ```
 
 4. **Abrir o site.** No navegador, acesse `http://localhost:8080/login.html`.
+5. **Criar o primeiro gerente.** Crie uma conta pelo site e promova ela direto no banco:
+
+   ```
+   mysql -u root -p Echoes -e "UPDATE usuarios SET cargo = 'GERENTE' WHERE email = 'seu@email'"
+   ```
+
+   A partir dele, cadastre os pontos de coleta e promova os funcionários pela interface.
 
 ### Roteiro de demonstração (fluxo principal)
 

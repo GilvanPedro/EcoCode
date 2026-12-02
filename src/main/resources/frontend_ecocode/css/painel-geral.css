@@ -1,0 +1,73 @@
+/* Painel geral (Início do funcionário e do gerente).
+   A maior parte do visual vem do inicio.css (cartões, indicadores, listas). */
+
+.cabecalho .sub {
+    margin-top: 4px;
+    font-size: 0.82rem;
+    color: var(--texto-suave);
+}
+
+.secao {
+    margin-bottom: 10px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--texto-suave);
+}
+
+.etiqueta {
+    white-space: nowrap;
+}
+
+.etiqueta.cancelada { color: #8a2f36; background: #f8e1e3; }
+
+[data-tema="escuro"] .etiqueta.pendente { color: #f3c77a; background: rgba(243, 199, 122, 0.14); }
+[data-tema="escuro"] .etiqueta.em-rota { color: #9dbcf0; background: rgba(157, 188, 240, 0.14); }
+[data-tema="escuro"] .etiqueta.concluida { color: #8fe0b2; background: rgba(143, 224, 178, 0.14); }
+[data-tema="escuro"] .etiqueta.cancelada { color: #ff9aa1; background: rgba(255, 154, 161, 0.14); }
+
+/* barrinhas de "Resíduos por categoria" */
+.barras li {
+    display: block;
+}
+
+.barra-topo {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 6px;
+    font-size: 0.78rem;
+}
+
+.barra-trilho {
+    height: 8px;
+    background: var(--borda);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.barra {
+    height: 100%;
+    min-width: 2px;
+    background: var(--verde);
+    border-radius: 999px;
+}
+
+.ultimas-acoes {
+    margin-top: 22px;
+}
+
+.recentes li .item-sub:last-child {
+    white-space: nowrap;
+}
+
+@media (max-width: 700px) {
+    .cabecalho .btn {
+        width: 100%;
+    }
+
+    .recentes li {
+        flex-wrap: wrap;
+    }
+}

@@ -12,8 +12,9 @@ O Spring Boot serve as telas HTML e a API REST. Os serviços Java consultam e gr
 JDBC.
 
 > Até 30/11/2026 o projeto se chamava **EcoCode**. O nome mudou para Echoes nas telas e nos
-> documentos, e "ecocode" ficou só nos identificadores do código (pacote `backend_ecocode`, banco
-> `EcoCode`, `EcoCodeController`), como explica o [ADR-099](docs/ADRs/ADR-099.md).
+> documentos, e "ecocode" ficou só nos identificadores do código (pacote `backend_ecocode`,
+> `EcoCodeController`, cabeçalho `X-EcoCode`), como explica o [ADR-099](docs/ADRs/ADR-099.md).
+> O banco passou a se chamar `Echoes` ([ADR-103](docs/ADRs/ADR-103.md)).
 
 | | |
 | --- | --- |
@@ -62,21 +63,22 @@ próximo.
 
 ## Linha do tempo
 
-| Data                  | O que mudou | ADRs |
-|-----------------------| --- | --- |
-| 06/10/2026            | Versão 1.0: terminal, uma classe, lista em memória, código que indica a categoria | [001](docs/ADRs/ADR-001.md) a [009](docs/ADRs/ADR-009.md) |
-| 22/10/2026            | Refatoração em camadas (tela, service, repository, domínio), validações, editar e excluir | [010](docs/ADRs/ADR-010.md) a [018](docs/ADRs/ADR-018.md) |
-| 23 a 26/10/2026       | Cifra de César, módulo de usuários, persistência em JSON, Cifra Afim e Euclides Estendido | [019](docs/ADRs/ADR-019.md) a [037](docs/ADRs/ADR-037.md) |
-| 27 e 28/10/2026       | Spring Boot no projeto, pacote `backend_ecocode`, login por e-mail, menu do gerente | [038](docs/ADRs/ADR-038.md) a [046](docs/ADRs/ADR-046.md) |
-| 05/11/2026            | Sessão salva em arquivo ("lembrar login") | [047](docs/ADRs/ADR-047.md) |
-| 23/11/2026 (seg)      | Planejamento do Projeto Integrador (Dijkstra, AVL, solicitações, log, cargos, Java puro antes do front); grafo de bairros, correção de bugs, `Instanciador`, cadastro aberto, edição opcional, UUID | [048](docs/ADRs/ADR-048.md) a [061](docs/ADRs/ADR-061.md) |
-| 24/11/2026 (ter)      | Fila encadeada, `Solicitacao` e o service de solicitações, fim do modo offline, troca de cifra proposta, enum `Bairro`, `Grafo<T>` | [062](docs/ADRs/ADR-062.md) a [068](docs/ADRs/ADR-068.md) |
-| 25/11/2026 (qua)      | Arestas do grafo medidas no Google Maps, status do resíduo, ecopontos da Comurg (19 bairros e 40 arestas), pacotes do `Domain`, bairro obrigatório, classe `Dijkstra<T>` | [069](docs/ADRs/ADR-069.md) a [075](docs/ADRs/ADR-075.md) |
-| 26/11/2026 (qui)      | Pontos de coleta só do gerente, ponto mais próximo, `ArvoreAVL` nos resíduos, `PilhaEncadeada`, log de auditoria, `LocalDateTime` no JSON | [076](docs/ADRs/ADR-076.md) a [081](docs/ADRs/ADR-081.md) |
-| 27/11/2026 (sex)      | Dono do resíduo, usuário logado nos métodos com permissão, Cifra Afim de 62 caracteres na senha | [082](docs/ADRs/ADR-082.md) a [084](docs/ADRs/ADR-084.md) |
-| 28/11/2026 (sáb)      | Banco MySQL com JDBC no lugar do JSON, as seis tabelas, código do resíduo calculado pelo banco, sessão de 30 dias com token, grafo fora do banco, pacotes `Estrutura` e `Testes` dentro do `backend_ecocode`, testes por módulo no banco | [085](docs/ADRs/ADR-085.md) a [094](docs/ADRs/ADR-094.md) |
-| 29/11/2026 (dom)      | Front ligado ao back por uma API REST, sessão do site em cookie `HttpOnly`, transação em cada gravação, senha com hash PBKDF2 | [095](docs/ADRs/ADR-095.md) a [098](docs/ADRs/ADR-098.md) |
-| 30 a 32/11/2026 (qua) | Nome Echoes, logo e página Sobre com Missão, Visão e Valores, avisos dentro da página, diagramas UML em Mermaid | [099](docs/ADRs/ADR-099.md) a [102](docs/ADRs/ADR-102.md) |
+| Data | O que mudou | ADRs |
+| --- | --- | --- |
+| 06/10/2026 | Versão 1.0: terminal, uma classe, lista em memória, código que indica a categoria | [001](docs/ADRs/ADR-001.md) a [009](docs/ADRs/ADR-009.md) |
+| 22/10/2026 | Refatoração em camadas (tela, service, repository, domínio), validações, editar e excluir | [010](docs/ADRs/ADR-010.md) a [018](docs/ADRs/ADR-018.md) |
+| 23 a 26/10/2026 | Cifra de César, módulo de usuários, persistência em JSON, Cifra Afim e Euclides Estendido | [019](docs/ADRs/ADR-019.md) a [037](docs/ADRs/ADR-037.md) |
+| 27 e 28/10/2026 | Spring Boot no projeto, pacote `backend_ecocode`, login por e-mail, menu do gerente | [038](docs/ADRs/ADR-038.md) a [046](docs/ADRs/ADR-046.md) |
+| 05/11/2026 | Sessão salva em arquivo ("lembrar login") | [047](docs/ADRs/ADR-047.md) |
+| 23/11/2026 (seg) | Planejamento do Projeto Integrador (Dijkstra, AVL, solicitações, log, cargos, Java puro antes do front); grafo de bairros, correção de bugs, `Instanciador`, cadastro aberto, edição opcional, UUID | [048](docs/ADRs/ADR-048.md) a [061](docs/ADRs/ADR-061.md) |
+| 24/11/2026 (ter) | Fila encadeada, `Solicitacao` e o service de solicitações, fim do modo offline, troca de cifra proposta, enum `Bairro`, `Grafo<T>` | [062](docs/ADRs/ADR-062.md) a [068](docs/ADRs/ADR-068.md) |
+| 25/11/2026 (qua) | Arestas do grafo medidas no Google Maps, status do resíduo, ecopontos da Comurg (19 bairros e 40 arestas), pacotes do `Domain`, bairro obrigatório, classe `Dijkstra<T>` | [069](docs/ADRs/ADR-069.md) a [075](docs/ADRs/ADR-075.md) |
+| 26/11/2026 (qui) | Pontos de coleta só do gerente, ponto mais próximo, `ArvoreAVL` nos resíduos, `PilhaEncadeada`, log de auditoria, `LocalDateTime` no JSON | [076](docs/ADRs/ADR-076.md) a [081](docs/ADRs/ADR-081.md) |
+| 27/11/2026 (sex) | Dono do resíduo, usuário logado nos métodos com permissão, Cifra Afim de 62 caracteres na senha | [082](docs/ADRs/ADR-082.md) a [084](docs/ADRs/ADR-084.md) |
+| 28/11/2026 (sáb) | Banco MySQL com JDBC no lugar do JSON, as seis tabelas, código do resíduo calculado pelo banco, sessão de 30 dias com token, grafo fora do banco, pacotes `Estrutura` e `Testes` dentro do `backend_ecocode`, testes por módulo no banco | [085](docs/ADRs/ADR-085.md) a [094](docs/ADRs/ADR-094.md) |
+| 29/11/2026 (dom) | Front ligado ao back por uma API REST, sessão do site em cookie `HttpOnly`, transação em cada gravação, senha com hash PBKDF2 | [095](docs/ADRs/ADR-095.md) a [098](docs/ADRs/ADR-098.md) |
+| 30/11/2026 (seg) | Nome Echoes, logo e página Sobre com Missão, Visão e Valores, avisos dentro da página, diagramas UML em Mermaid | [099](docs/ADRs/ADR-099.md) a [102](docs/ADRs/ADR-102.md) |
+| 01/12/2026 (ter) | Script completo de Banco de Dados II como script oficial, banco `Echoes` | [103](docs/ADRs/ADR-103.md) |
 
 ## Situação atual
 
@@ -178,8 +180,10 @@ O cadastro, o login, os resíduos, os pontos de coleta, os pedidos e as operaç�
   ([ADR-098](docs/ADRs/ADR-098.md))
 - Usuário removido volta depois de reiniciar: o `PersistenciaBancoUsuario` ainda não apaga do
   banco quem saiu da lista ([ADR-088](docs/ADRs/ADR-088.md))
-- A `Configuracao` e o `.env.example` ainda tratam as chaves da Afim com `mod 26`, e não `mod 62`
-  ([ADR-084](docs/ADRs/ADR-084.md))
+- A `Configuracao` ainda trata as chaves da Afim com `mod 26`, e não `mod 62` (o `.env.example`
+  já está certo) ([ADR-084](docs/ADRs/ADR-084.md))
+- A dica do campo bairro no cadastro diz "entre os 15 atendidos", mas são 19 bairros
+- Editar resíduo existe no service e no terminal, mas não tem tela no site
 - A edição de usuário não grava `EDITOU_USUARIO` no log
 - O `TestePontosColeta` declara o pacote errado ([ADR-093](docs/ADRs/ADR-093.md))
 
@@ -258,12 +262,16 @@ servem para proteger senhas de verdade. As novas senhas usam PBKDF2-HMAC-SHA256.
 
 ### 1. Criar o banco
 
-Na raiz do projeto, crie o banco de desenvolvimento e carregue as seis tabelas do [ADR-087](docs/ADRs/ADR-087.md).
+Na raiz do projeto, rode o script completo. Ele mesmo cria o banco `Echoes`, as seis tabelas do
+[ADR-087](docs/ADRs/ADR-087.md) e também as views, functions, procedures, triggers e usuários
+do MySQL feitos em Banco de Dados II ([ADR-103](docs/ADRs/ADR-103.md)):
 
 ```bash
-mysql -u root -p -e 'CREATE DATABASE IF NOT EXISTS EcoCode CHARACTER SET utf8mb4'
-mysql -u root -p EcoCode < docs/banco/EcoCode.sql
+mysql -u root -p < docs/banco/Echoes.sql
 ```
+
+Quem já tem o banco antigo `EcoCode`, criado com o script curto `docs/banco/EcoCode.sql`, pode
+continuar com ele: basta usar `EcoCode` no `DB_URL`.
 
 ### 2. Configurar o `.env`
 
@@ -274,7 +282,7 @@ cp .env.example .env
 ```
 
 ```env
-DB_URL=jdbc:mysql://localhost:3306/EcoCode
+DB_URL=jdbc:mysql://localhost:3306/Echoes
 DB_USUARIO=root
 DB_SENHA=sua_senha_aqui
 
@@ -283,7 +291,8 @@ CIFRA_AFIM_A=7
 CIFRA_AFIM_B=3
 ```
 
-O `.env` não vai para o Git. Sem ele, o programa para avisando qual variável está faltando.
+O `.env` não vai para o Git nem para o professor: ele tem a senha do seu MySQL. Sem ele, o
+programa para avisando qual variável está faltando.
 
 > As contas legadas que usam a Cifra Afim precisam das chaves originais para entrar.
 
@@ -296,7 +305,8 @@ mvn verify
 java -jar target/Projeto_APP_ReciclagemDeLixoEletronico-1.0-SNAPSHOT.jar
 ```
 
-Abra `http://localhost:8080/` e crie uma conta. O servidor verifica o cargo salvo no banco em cada operação. Para demonstrar a equipe em um banco descartável, execute as quatro classes de teste abaixo antes de iniciar o servidor. Elas criam usuários de demonstração, resíduos e pontos de coleta. Use um processo de aplicação por banco, pois os serviços mantêm as coleções em memória.
+Abra `http://localhost:8080/` e crie uma conta. Para ter o primeiro gerente, promova essa conta
+direto no banco: `UPDATE usuarios SET cargo = 'GERENTE' WHERE email = 'seu@email';`. O servidor verifica o cargo salvo no banco em cada operação. Para demonstrar a equipe em um banco descartável, execute as quatro classes de teste abaixo antes de iniciar o servidor. Elas criam usuários de demonstração, resíduos e pontos de coleta. Use um processo de aplicação por banco, pois os serviços mantêm as coleções em memória.
 
 Para usar o terminal:
 
@@ -323,7 +333,7 @@ java -cp "target/classes:target/dependency/*" backend_ecocode.Testes.TesteSolici
 java -cp "target/classes:target/dependency/*" backend_ecocode.TestePontosColeta
 ```
 
-Para o teste geral, aponte `DB_URL` para outro banco de teste vazio, inicializado com `docs/banco/EcoCode.sql`. Essa classe cria seus próprios usuários.
+Para o teste geral, aponte `DB_URL` para outro banco de teste vazio, com as tabelas de `docs/banco/Echoes.sql`. Essa classe cria seus próprios usuários.
 
 ```bash
 java -cp "target/classes:target/dependency/*" backend_ecocode.Testes.Teste
@@ -344,14 +354,18 @@ conectado".
 │   └── token.txt                  token da sessão deste computador (os .json antigos são do plano B)
 ├── docs/
 │   ├── README.md                  guia da pasta de documentação
+│   ├── design.md                  documento principal de Design de Software (problema, arquitetura, LGPD)
+│   ├── HistoriasUsuario.md        personas e histórias de usuário HU01 a HU11
 │   ├── ADR.md                     índice geral das ADRs, por fase e com o status de cada uma
-│   ├── ADRs/                      decisões de arquitetura (ADR-001 a ADR-102)
+│   ├── ADRs/                      decisões de arquitetura (ADR-001 a ADR-103)
 │   ├── Diagramas/                 diagramas UML em Mermaid (.md), README explicando cada um e PNG em imagens/
 │   ├── Requisitos.md              requisitos funcionais, não funcionais e regras de negócio
 │   ├── Testes.md                  testes do fluxo principal, do banco e da integração web
 │   ├── GrafoBairros.md            os 19 bairros, as 40 arestas e de onde vêm as distâncias
-│   ├── banco/EcoCode.sql          script das seis tabelas
-│   ├── PDF/                       PDF da documentação técnica (a fazer)
+│   ├── banco/                     Echoes.sql (script completo), Echoes-exemplos.sql e EcoCode.sql (curto, banco antigo)
+│   ├── prints/                    prints das telas do sistema rodando
+│   ├── pesquisa/                  gráficos da pesquisa do grupo (53 respostas)
+│   ├── PDF/                       Echoes-Design-de-Software.pdf (versão formal, ABNT)
 │   └── Referencias/               enunciado do PI e materiais de apoio
 ├── src/main/java/backend_ecocode/
 │   ├── Main.java                  menu do terminal
@@ -430,6 +444,11 @@ banco ([ADR-053](docs/ADRs/ADR-053.md)). Os métodos com permissão recebem o us
 
 ## Documentação
 
+- **Design de Software:** [`docs/design.md`](docs/design.md), com o problema (e a pesquisa de 53
+  respostas), o escopo, a arquitetura, as decisões, a demonstração com prints e a LGPD. A versão
+  formal está em [`docs/PDF/Echoes-Design-de-Software.pdf`](docs/PDF/Echoes-Design-de-Software.pdf).
+- **Histórias de usuário:** [`docs/HistoriasUsuario.md`](docs/HistoriasUsuario.md), HU01 a HU11,
+  com critérios de aceitação, telas e testes.
 - **Diagramas UML:** [`docs/Diagramas/`](docs/Diagramas/README.md), em Mermaid: casos de uso,
   atividades e sequência da solicitação de descarte, classes, implantação (com o roteiro de
   demonstração) e estados.
@@ -447,4 +466,4 @@ banco ([ADR-053](docs/ADRs/ADR-053.md)). Os métodos com permissão recebem o us
 - **Guia da pasta:** [`docs/README.md`](docs/README.md) explica o que tem em cada arquivo de
   `docs/` e por onde começar a ler.
 - Para registrar uma nova decisão, use o [modelo de ADR](docs/ADRs/ADR-template.md). O próximo
-  número livre é o **ADR-103**.
+  número livre é o **ADR-104**.

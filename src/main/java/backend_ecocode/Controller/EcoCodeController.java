@@ -223,6 +223,50 @@ public class EcoCodeController {
     @GetMapping("/log")
     public synchronized List<RegistroLog> log(HttpServletRequest req) { return app.getLogService().listar(atual(req)); }
 
+    // ---------- Painel geral (Início do funcionário e do gerente) ----------
+    // Junta numa resposta só os números do sistema inteiro.
+    // As últimas ações do log só vão para o gerente (o log é restrito a ele).
+    record PainelGeral(Map<StatusSolicitacao, Integer> solicitacoes, int totalSolicitacoes,
+                       int residuos, Map<String, Integer> residuosPorTipo,
+                       int usuarios, int funcionarios, int gerentes, int pontos,
+                       List<ResumoPedido> recentes, List<RegistroLog> ultimasAcoes) {}
+
+    @GetMapping("/painel")
+    public synchronized PainelGeral painel(HttpServletRequest req) {
+        Usuario u = atual(req);
+        List<Solicitacao> todas = app.getSolicitacoesService().listarParaEquipe(u); // barra o USUARIO
+
+        Map<StatusSolicitacao, Integer> porStatus = new EnumMap<>(StatusSolicitacao.class);
+        for (StatusSolicitacao s : StatusSolicitacao.values()) porStatus.put(s, 0);
+        for (Solicitacao s : todas) porStatus.merge(s.getStatus(), 1, Integer::sum);
+
+        List<Residuo> residuos = app.getResiduosService().listar();
+        Map<String, Integer> porTipo = new LinkedHashMap<>();
+        for (TipoResiduo t : TipoResiduo.values()) porTipo.put(t.getDescricao(), 0);
+        for (Residuo r : residuos) porTipo.merge(r.getCategoriaResiduo(), 1, Integer::sum);
+
+        int comuns = 0, funcionarios = 0, gerentes = 0;
+        for (Usuario pessoa : app.getUsuariosService().listar()) {
+            switch (pessoa.getCargoUsuario()) {
+                case USUARIO -> comuns++;
+                case FUNCIONARIO -> funcionarios++;
+                case GERENTE -> gerentes++;
+            }
+        }
+
+        List<ResumoPedido> recentes = todas.stream()
+                .sorted(Comparator.comparing(Solicitacao::getDataSolicitacao).reversed())
+                .limit(5).map(this::resumo).toList();
+
+        List<RegistroLog> ultimasAcoes = u.getCargoUsuario() == CargoUsuario.GERENTE
+                ? app.getLogService().listar(u).stream().limit(5).toList()
+                : List.of();
+
+        return new PainelGeral(porStatus, todas.size(), residuos.size(), porTipo,
+                comuns, funcionarios, gerentes, app.getPontoColetaService().listar().size(),
+                recentes, ultimasAcoes);
+    }
+
     @ExceptionHandler({IllegalArgumentException.class, IllegalStateException.class})
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public Map<String,String> invalido(RuntimeException e) { return Map.of("mensagem", e.getMessage()); }
